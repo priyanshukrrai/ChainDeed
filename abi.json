@@ -1,0 +1,136 @@
+[
+  {
+    "inputs": [
+      { "internalType": "string", "name": "plotId", "type": "string" },
+      { "internalType": "string", "name": "ownerName", "type": "string" },
+      { "internalType": "string", "name": "location", "type": "string" },
+      { "internalType": "uint256", "name": "area", "type": "uint256" },
+      { "internalType": "uint256", "name": "valuation", "type": "uint256" }
+    ],
+    "name": "registerProperty",
+    "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "internalType": "uint256", "name": "id", "type": "uint256" },
+      { "internalType": "uint256", "name": "priceWei", "type": "uint256" }
+    ],
+    "name": "listForSale",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "internalType": "uint256", "name": "id", "type": "uint256" },
+      { "internalType": "string", "name": "newOwnerName", "type": "string" }
+    ],
+    "name": "buyProperty",
+    "outputs": [],
+    "stateMutability": "payable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "internalType": "uint256", "name": "id", "type": "uint256" },
+      { "internalType": "address", "name": "to", "type": "address" },
+      { "internalType": "string", "name": "newOwnerName", "type": "string" }
+    ],
+    "name": "transferOwnership",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "getAllProperties",
+    "outputs": [
+      {
+        "components": [
+          { "internalType": "uint256", "name": "id", "type": "uint256" },
+          { "internalType": "string", "name": "plotId", "type": "string" },
+          { "internalType": "string", "name": "ownerName", "type": "string" },
+          { "internalType": "string", "name": "location", "type": "string" },
+          { "internalType": "uint256", "name": "area", "type": "uint256" },
+          { "internalType": "uint256", "name": "valuation", "type": "uint256" },
+          { "internalType": "address", "name": "holder", "type": "address" },
+          { "internalType": "uint256", "name": "priceWei", "type": "uint256" },
+          { "internalType": "uint256", "name": "registeredAt", "type": "uint256" },
+          { "internalType": "bool", "name": "exists", "type": "bool" }
+        ],
+        "internalType": "struct LandRegistry.Land[]",
+        "name": "",
+        "type": "tuple[]"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "internalType": "uint256", "name": "id", "type": "uint256" }],
+    "name": "getProperty",
+    "outputs": [
+      {
+        "components": [
+          { "internalType": "uint256", "name": "id", "type": "uint256" },
+          { "internalType": "string", "name": "plotId", "type": "string" },
+          { "internalType": "string", "name": "ownerName", "type": "string" },
+          { "internalType": "string", "name": "location", "type": "string" },
+          { "internalType": "uint256", "name": "area", "type": "uint256" },
+          { "internalType": "uint256", "name": "valuation", "type": "uint256" },
+          { "internalType": "address", "name": "holder", "type": "address" },
+          { "internalType": "uint256", "name": "priceWei", "type": "uint256" },
+          { "internalType": "uint256", "name": "registeredAt", "type": "uint256" },
+          { "internalType": "bool", "name": "exists", "type": "bool" }
+        ],
+        "internalType": "struct LandRegistry.Land",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "propertyCount",
+    "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "internalType": "uint256", "name": "id", "type": "uint256" },
+      { "indexed": false, "internalType": "string", "name": "plotId", "type": "string" },
+      { "indexed": true, "internalType": "address", "name": "holder", "type": "address" },
+      { "indexed": false, "internalType": "string", "name": "ownerName", "type": "string" },
+      { "indexed": false, "internalType": "uint256", "name": "valuation", "type": "uint256" }
+    ],
+    "name": "PropertyRegistered",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "internalType": "uint256", "name": "id", "type": "uint256" },
+      { "indexed": false, "internalType": "uint256", "name": "priceWei", "type": "uint256" }
+    ],
+    "name": "ListedForSale",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "internalType": "uint256", "name": "id", "type": "uint256" },
+      { "indexed": true, "internalType": "address", "name": "from", "type": "address" },
+      { "indexed": true, "internalType": "address", "name": "to", "type": "address" },
+      { "indexed": false, "internalType": "string", "name": "newOwnerName", "type": "string" },
+      { "indexed": false, "internalType": "uint256", "name": "pricePaid", "type": "uint256" }
+    ],
+    "name": "OwnershipTransferred",
+    "type": "event"
+  }
+]
