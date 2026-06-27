@@ -248,7 +248,7 @@ input:focus,select:focus{outline:none;border-color:var(--accent);background:rgba
   <!-- ABOUT -->
   <section class="tab" id="tab-about">
     <div class="page-head"><div><h1>Setup &amp; configuration</h1><p>Deploy the contract, then paste its address below.</p></div></div>
-    <div class="config-row">
+    <div class="config-row" id="config-row">
       <span class="lbl">Contract address (Sepolia):</span>
       <input id="contract-input" placeholder="0x… paste your deployed LandRegistry address" />
       <button class="btn btn-primary btn-sm" id="save-contract">Save</button>
@@ -564,6 +564,8 @@ $("#theme-btn").addEventListener("click", ()=>{ const cur=document.documentEleme
 (async function init(){
   const t=localStorage.getItem("landchain.theme")||"light"; document.documentElement.setAttribute("data-theme",t); $("#theme-btn").textContent=t==="dark"?"☾":"☀";
   if(CONTRACT_ADDRESS) $("#contract-input").value=CONTRACT_ADDRESS;
+  // If the owner hardcoded the contract, hide the setup box so users do nothing.
+  if(HARDCODED_CONTRACT){ const cr=$("#config-row"); if(cr) cr.style.display="none"; const ph=document.querySelector("#tab-about .page-head p"); if(ph) ph.textContent="Connect MetaMask on Sepolia and start using the registry \u2014 no setup needed."; }
   await loadAbi();
   if(hasMetaMask() && window.ethereum.selectedAddress){ try{ await connect(); }catch(e){} }
 })();
