@@ -1,4 +1,4 @@
-# LandChain — Web3 Land Registry (MetaMask + Ethereum Sepolia)
+# ChainDeed — Web3 Land Registry (MetaMask + Ethereum Sepolia)
 
 A real decentralized land-registry dApp. You register, list, **pay for** and
 transfer property **on the Ethereum Sepolia testnet**, signing every action from

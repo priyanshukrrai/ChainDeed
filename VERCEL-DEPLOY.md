@@ -1,4 +1,4 @@
-# Deploying LandChain to Vercel
+# Deploying ChainDeed to Vercel
 
 Vercel hosts your **frontend website** (a static site). Your **smart contract**
 still lives on the Ethereum **Sepolia** testnet — deploy it once via Remix, then

@@ -1,4 +1,4 @@
-# Push LandChain to GitHub
+# Push ChainDeed to GitHub
 
 This folder is already a Git repository with an initial commit on the `main`
 branch. You just need to create an empty GitHub repo and push.
@@ -28,7 +28,7 @@ If for some reason git history is missing, run this first:
 ```bash
 git init
 git add -A
-git commit -m "Initial commit: LandChain Web3 land registry"
+git commit -m "Initial commit: ChainDeed Web3 land registry"
 git branch -M main
 ```
 
